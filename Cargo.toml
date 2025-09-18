@@ -1,0 +1,23 @@
+[package]
+name = "due_rust"
+version = "0.1.0"
+edition = "2024"
+
+#[dependencies]
+#cortex-m = "0.7.7"
+#cortex-m-rt = { version = "0.7.5" }
+#panic-halt = "1.0.0"
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+debug = true
+lto = true
+
+[profile.dev]
+panic = "abort"
+
+[dependencies]
+cortex-m = { version = "0.7.7", features = ["critical-section-single-core"] }
+rtt-target = "0.6.1"
+
